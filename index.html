@@ -14,7 +14,7 @@
 <meta property="og:title" content="Ozen Homoeopathic Clinic — Dr. Bhargav Bhanabhagwanwala">
 <meta property="og:description" content="Gentle, individualised homoeopathic care in Citylight, Surat — in the clinic or online.">
 <meta property="og:image" content="icon-512.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"MedicalClinic","name":"Ozen Homoeopathic Clinic","telephone":"+91-98244-35554","address":{"@type":"PostalAddress","streetAddress":"G-2, Corner Point, Opp. Sejal Apt., Beside Petrol Pump, Near Science Centre, Citylight","addressLocality":"Surat","addressRegion":"Gujarat","postalCode":"395007","addressCountry":"IN"},"medicalSpecialty":"Homeopathic","employee":{"@type":"Physician","name":"Dr. Bhargav Bhanabhagwanwala"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"MedicalClinic","name":"Ozen Homoeopathic Clinic","telephone":"+91-98244-35554","address":{"@type":"PostalAddress","streetAddress":"G-2, Corner Point, Opp. Sejal Apt., Beside Petrol Pump, Near Science Center, Citylight","addressLocality":"Surat","addressRegion":"Gujarat","postalCode":"395007","addressCountry":"IN"},"medicalSpecialty":"Homeopathic","hasMap":"https://maps.app.goo.gl/CwBrRYJF9VszyZXo6","openingHours":["Mo-Sa 09:30-12:30","Mo-Sa 16:00-20:00","Su 10:30-12:30"],"employee":{"@type":"Physician","name":"Dr. Bhargav Bhanabhagwanwala"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
 <style>
@@ -176,6 +176,16 @@ input:focus,select:focus,textarea:focus{border-color:var(--terra);outline:none;b
 .pin{display:block;text-align:center;text-decoration:none;color:var(--terra);font:700 15px Archivo,sans-serif}
 .pin svg{display:block;width:100%;height:auto;margin-bottom:10px;transition:transform .3s}.pin:hover svg{transform:scale(1.02)}
 @media(max-width:820px){.visit{grid-template-columns:1fr}}
+.ticker{position:fixed;left:0;right:0;bottom:0;z-index:40;height:34px;display:flex;align-items:stretch;background:#2a1a14;color:#f6e6dc;font-size:14px;line-height:34px;border-top:2px solid var(--terra);cursor:pointer;padding-bottom:env(safe-area-inset-bottom);box-sizing:content-box}
+.tk-label{flex:none;background:var(--terra);color:#fff;font:700 13px/34px Archivo,sans-serif;padding:0 12px;position:relative}
+.tk-label::after{content:"";position:absolute;right:-10px;top:0;border-left:10px solid var(--terra);border-top:17px solid transparent;border-bottom:17px solid transparent}
+.tk-view{flex:1;overflow:hidden;position:relative;-webkit-mask-image:linear-gradient(90deg,transparent,#000 24px)}
+.tk-track{position:absolute;left:0;top:0;white-space:nowrap;will-change:transform}
+.tk-track span{display:inline-block;padding:0 22px}
+.tk-track span::after{content:"\2726";color:#e08a6f;margin-left:44px;font-size:11px}
+.ticker.paused .tk-label::before{content:"\275A\275A  ";font-size:10px}
+body{padding-bottom:calc(36px + env(safe-area-inset-bottom))}
+@media(max-width:480px){.tk-label{font-size:12px;padding:0 9px}.ticker{font-size:13px}}
 footer{background:#2a1a14;color:#e9d6ca;padding:48px max(5vw,18px) 30px}
 footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:28px}
 footer h3{color:#fff;font-size:17px;margin-bottom:8px}
@@ -188,6 +198,10 @@ footer .fine{max-width:1180px;margin:30px auto 0;padding-top:18px;border-top:1px
 @media(min-width:1600px){body{font-size:18px}.wrap,.bar{max-width:1320px}}
 body{-webkit-text-size-adjust:100%}img{max-width:100%}
 #reviews{background:var(--sand)}
+.review{text-align:center;max-width:720px}.review .lead{margin:14px auto 26px}
+.rstars{width:150px;height:26px;margin:0 auto 16px;display:block}
+.big2{font-size:clamp(18px,2.6vw,21px);padding:18px 36px;border-radius:18px}
+.hours{font-size:16px;color:var(--soft);margin:-6px 0 20px}.hours b{color:var(--ink)}
 .rev{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,60px);align-items:start}
 .rbox{background:var(--panel);border:2px solid var(--terra);border-radius:26px;padding:clamp(20px,4vw,32px)}
 .stars{display:flex;gap:6px;margin:4px 0 6px}
@@ -233,7 +247,7 @@ body{-webkit-text-size-adjust:100%}img{max-width:100%}
     <img class="logo" src="logo.png" alt="Ozen Homoeopathic Clinic — Dr. Bhargav Bhanabhagwanwala">
     <p>Gentle, individualised homoeopathic care — in the clinic or from your home.</p>
     <div class="row"><a class="btn" href="#book">Schedule appointment</a><a class="btn ghost" href="#consult">Consult online</a></div>
-    <p style="font-size:15px;margin:22px auto 0"><a href="https://www.google.com/maps/search/?api=1&amp;query=Ozen+Homoeopathic+Clinic+G-2+Corner+Point+Opp+Sejal+Apartment+Citylight+Surat+395007" target="_blank" rel="noopener" style="color:var(--soft)">Citylight, Surat · Get directions</a></p>
+    <p style="font-size:15px;margin:22px auto 0"><a href="https://maps.app.goo.gl/CwBrRYJF9VszyZXo6" target="_blank" rel="noopener" style="color:var(--soft)">Citylight, Surat · Get directions</a></p>
     <div class="scrollhint">Scroll to begin<span></span></div>
   </div>
 </section>
@@ -303,35 +317,23 @@ body{-webkit-text-size-adjust:100%}img{max-width:100%}
 </section>
 
 <section class="band" id="reviews">
-  <div class="wrap rev">
-    <div class="rise"><div class="kicker">Your words help others</div><h2>How was your experience?</h2>
-      <p class="lead" style="margin-top:14px">Tell others about Dr. Bhargav, the clinic and your treatment. Your review on Google helps other patients in Surat find gentle, trusted care.</p>
-      <a class="btn ghost review-link" target="_blank" rel="noopener">See our Google reviews</a>
-    </div>
-    <div class="rbox rise">
-      <h3 style="margin-bottom:6px">Rate Ozen</h3>
-      <div class="stars" id="stars" role="group" aria-label="Your rating"><button type="button" data-v="1" aria-label="1 star"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3-4.6-4.4 6.3-.9z" stroke-linejoin="round"/></svg></button><button type="button" data-v="2" aria-label="2 stars"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3-4.6-4.4 6.3-.9z" stroke-linejoin="round"/></svg></button><button type="button" data-v="3" aria-label="3 stars"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3-4.6-4.4 6.3-.9z" stroke-linejoin="round"/></svg></button><button type="button" data-v="4" aria-label="4 stars"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3-4.6-4.4 6.3-.9z" stroke-linejoin="round"/></svg></button><button type="button" data-v="5" aria-label="5 stars"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3-4.6-4.4 6.3-.9z" stroke-linejoin="round"/></svg></button></div>
-      <div id="rLabel" aria-live="polite">Tap a star to rate</div>
-      <div class="chips">
-        <button type="button" class="chip" data-t="Dr. Bhargav listened patiently and explained everything clearly. ">The doctor</button>
-        <button type="button" class="chip" data-t="The clinic is clean, calm and easy to reach. ">The clinic</button>
-        <button type="button" class="chip" data-t="My treatment and follow-ups were well managed. ">My treatment</button>
-        <button type="button" class="chip" data-t="Ordering medicine and consulting online was easy. ">Online consult</button>
-      </div>
-      <label>Your review<textarea id="rText" maxlength="1200" placeholder="Write about your experience with the doctor, the clinic and your treatment…"></textarea></label>
-      <a class="btn review-link" id="rPost" target="_blank" rel="noopener" style="width:100%">Post my review on Google</a>
-      <p class="hint">Your review is copied for you. On Google, tap the stars and paste it in the box.</p>
-    </div>
+  <div class="wrap review rise">
+    <svg class="rstars" viewBox="0 0 140 24" aria-hidden="true"><g fill="var(--terra)"><path transform="translate(0,0)" d="M12 1.8l3 6.2 6.8.9-5 4.7 1.3 6.7L12 17l-6.1 3.3 1.3-6.7-5-4.7L9 8z"/><path transform="translate(29,0)" d="M12 1.8l3 6.2 6.8.9-5 4.7 1.3 6.7L12 17l-6.1 3.3 1.3-6.7-5-4.7L9 8z"/><path transform="translate(58,0)" d="M12 1.8l3 6.2 6.8.9-5 4.7 1.3 6.7L12 17l-6.1 3.3 1.3-6.7-5-4.7L9 8z"/><path transform="translate(87,0)" d="M12 1.8l3 6.2 6.8.9-5 4.7 1.3 6.7L12 17l-6.1 3.3 1.3-6.7-5-4.7L9 8z"/><path transform="translate(116,0)" d="M12 1.8l3 6.2 6.8.9-5 4.7 1.3 6.7L12 17l-6.1 3.3 1.3-6.7-5-4.7L9 8z"/></g></svg>
+    <h2>Loved your care at Ozen?</h2>
+    <p class="lead">Share your experience with Dr. Bhargav and the clinic on Google. A few words from you help other patients in Surat find gentle, trusted care.</p>
+    <a class="btn big2" id="reviewBtn" href="https://maps.app.goo.gl/CwBrRYJF9VszyZXo6" target="_blank" rel="noopener">Review us on Google</a>
+    <p class="note">Opens Ozen on Google Maps. Tap <b>Reviews</b>, then <b>Write a review</b>.</p>
   </div>
 </section>
 
 <section class="band" id="visit">
   <div class="wrap visit rise">
     <div><div class="kicker">Visit the clinic</div><h2>Find us in Citylight</h2>
-      <p class="lead" style="margin-top:14px">G-2, Corner Point, Opp. Sejal Apt., Beside Petrol Pump, Near Science Centre, Citylight, Surat 395007</p>
-      <div class="row" style="justify-content:flex-start"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Ozen+Homoeopathic+Clinic+G-2+Corner+Point+Opp+Sejal+Apartment+Citylight+Surat+395007" target="_blank" rel="noopener">Open in Google Maps</a><a class="btn ghost" href="tel:+919824435554">Call 98244 35554</a></div>
+      <p class="lead" style="margin-top:14px">G-2, Corner Point, Opp. Sejal Apt., Beside Petrol Pump, Near Science Center, Citylight, Surat 395007</p>
+      <p class="hours"><b>Mon – Sat</b> 9:30 am – 12:30 pm · 4:00 – 8:00 pm<br><b>Sunday</b> 10:30 am – 12:30 pm</p>
+      <div class="row" style="justify-content:flex-start"><a class="btn" href="https://maps.app.goo.gl/CwBrRYJF9VszyZXo6" target="_blank" rel="noopener">Open in Google Maps</a><a class="btn ghost" href="tel:+919824435554">Call 98244 35554</a></div>
     </div>
-    <a class="pin" href="https://www.google.com/maps/search/?api=1&amp;query=Ozen+Homoeopathic+Clinic+G-2+Corner+Point+Opp+Sejal+Apartment+Citylight+Surat+395007" target="_blank" rel="noopener" aria-label="Open clinic location in Google Maps">
+    <a class="pin" href="https://maps.app.goo.gl/CwBrRYJF9VszyZXo6" target="_blank" rel="noopener" aria-label="Open clinic location in Google Maps">
       <svg viewBox="0 0 320 220" aria-hidden="true"><rect width="320" height="220" rx="20" fill="var(--sand)"/><path d="M0 150h320M0 70h320M90 0v220M230 0v220" stroke="var(--line)" stroke-width="14"/><path d="M-10 200L330 30" stroke="var(--panel)" stroke-width="18"/><path d="M160 150c-26-30-40-50-40-70a40 40 0 0 1 80 0c0 20-14 40-40 70z" fill="var(--terra)"/><circle cx="160" cy="80" r="14" fill="#fff"/></svg>
       <span>Tap for directions</span>
     </a>
@@ -368,16 +370,17 @@ body{-webkit-text-size-adjust:100%}img{max-width:100%}
   </div>
 </section>
 </main>
-<div id="toast" role="status"></div>
+<div class="ticker" id="ticker" role="marquee" aria-label="Homoeopathy facts"><span class="tk-label">Did you know?</span><div class="tk-view"><div class="tk-track" id="tkTrack"></div></div></div>
+
 
 <footer>
   <div class="wrap">
-    <div><h3>Ozen Homoeopathic Clinic</h3><p>Dr. Bhargav Bhanabhagwanwala (B.H.M.S.)<br><a class="addr" href="https://www.google.com/maps/search/?api=1&amp;query=Ozen+Homoeopathic+Clinic+G-2+Corner+Point+Opp+Sejal+Apartment+Citylight+Surat+395007" target="_blank" rel="noopener">G-2, Corner Point, Opp. Sejal Apt., Beside Petrol Pump, Near Science Centre, Citylight, Surat 395007</a><br><a class="addr" href="https://www.google.com/maps/search/?api=1&amp;query=Ozen+Homoeopathic+Clinic+G-2+Corner+Point+Opp+Sejal+Apartment+Citylight+Surat+395007" target="_blank" rel="noopener">Open in Google Maps →</a></p></div>
-    <div><h3>Clinic hours</h3><p>Mon – Sat: 10:00 am – 1:30 pm<br>and 5:00 pm – 8:30 pm<br>Sunday: closed</p></div>
+    <div><h3>Ozen Homoeopathic Clinic</h3><p>Dr. Bhargav Bhanabhagwanwala (B.H.M.S.)<br><a class="addr" href="https://maps.app.goo.gl/CwBrRYJF9VszyZXo6" target="_blank" rel="noopener">G-2, Corner Point, Opp. Sejal Apt., Beside Petrol Pump, Near Science Center, Citylight, Surat 395007</a><br><a class="addr" href="https://maps.app.goo.gl/CwBrRYJF9VszyZXo6" target="_blank" rel="noopener">Open in Google Maps →</a></p></div>
+    <div><h3>Clinic timings</h3><p><b style="color:#fff">Monday – Saturday</b><br>Morning: 9:30 am – 12:30 pm<br>Evening: 4:00 pm – 8:00 pm<br><b style="color:#fff">Sunday</b><br>10:30 am – 12:30 pm</p></div>
     <div><h3>Contact</h3><p>Mobile: <a class="addr" href="tel:+919824435554">+91 98244 35554</a><br>WhatsApp: <a class="addr" href="https://wa.me/919824435554" target="_blank" rel="noopener">Chat with us</a></p></div>
   </div>
   <div class="fine">Homoeopathic treatment complements, and does not replace, emergency or specialist medical care. Results vary from person to person.</div>
-  <small class="credit"><a href="mailto: awasthysagar0@gmail.com?subject=Website%20enquiry" id="credit" target="_blank" rel="noopener">Website by</a></small>
+  <small class="credit"><a href="mailto:CREDIT_EMAIL?subject=Website%20enquiry" id="credit" target="_blank" rel="noopener">Website by</a></small>
 </footer>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
@@ -433,26 +436,24 @@ const hdr=document.querySelector('header'),mb=$('menu');
 mb.addEventListener('click',()=>{const o=hdr.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
 document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>{hdr.classList.remove('open');mb.setAttribute('aria-expanded',false)}));
 const TEL='tel:+919824435554';
-// Google review link. When you have the clinic's Place ID, change REVIEW to:
-// 'https://search.google.com/local/writereview?placeid=YOUR_PLACE_ID'
-const REVIEW='https://www.google.com/maps/search/?api=1&query=Ozen+Homoeopathic+Clinic+Citylight+Surat';
-document.querySelectorAll('.review-link').forEach(a=>a.href=REVIEW);
-const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('show'),4500)};
-let rating=0;const rWords=['','Poor','Fair','Good','Very good','Excellent!'];
-const sl=n=>n+' star'+(n>1?'s':'');
-const paint=v=>document.querySelectorAll('#stars button').forEach(b=>b.classList.toggle('on',+b.dataset.v<=v));
-document.querySelectorAll('#stars button').forEach(b=>{
-  b.addEventListener('click',()=>{rating=+b.dataset.v;paint(rating);$('rLabel').textContent=sl(rating)+' — '+rWords[rating];$('rText').focus()});
-  b.addEventListener('mouseenter',()=>paint(+b.dataset.v));b.addEventListener('mouseleave',()=>paint(rating));
-});
-document.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{const t=$('rText');if(!t.value.includes(c.dataset.t)){t.value+=c.dataset.t;c.classList.add('on')}t.focus()}));
-$('rPost').addEventListener('click',()=>{
-  const txt=$('rText').value.trim(),st=rating?sl(rating):'the stars';
-  if(txt&&navigator.clipboard)navigator.clipboard.writeText(txt).then(()=>toast('Review copied. On Google, tap '+st+', then paste it.')).catch(()=>toast('On Google, tap '+st+' and write your review.'));
-  else toast('On Google, tap '+st+' and write your review.');
-});
+// News-style ticker of homoeopathy facts (random order, never ends; tap to pause)
+const FACTS=["Homoeopathy was founded by Dr. Samuel Hahnemann, a German physician born in Meissen on 10 April 1755.", "World Homoeopathy Day is celebrated every year on 10 April, Hahnemann's birthday.", "The word \"homoeopathy\" comes from the Greek homoios (similar) and pathos (suffering).", "In 1790, while translating a medical book, Hahnemann tested cinchona bark on himself. That experiment led to homoeopathy.", "Hahnemann's core idea is \"similia similibus curentur\": let like be treated by like.", "Hahnemann published his famous book, the Organon, in 1810.", "The Organon went through six editions. The sixth was only published in 1921, long after Hahnemann's death.", "Before homoeopathy, Hahnemann earned his living translating medical and scientific books from several languages.", "Hahnemann also coined the word \"allopathy\" for the conventional medicine of his day.", "Hahnemann spoke out against bloodletting, a common treatment in his time.", "Hahnemann urged fresh air, clean water, a good diet and exercise, long before these were standard medical advice.", "In 1792 Hahnemann ran an asylum where he treated a mentally ill patient with kindness instead of chains, a rare approach then.", "Hahnemann devised a chemical test to detect lead added to wine, a common and dangerous practice in the 1700s.", "Early in his career Hahnemann worked as a librarian and physician to a baron in Hermannstadt, today's Sibiu in Romania.", "Hahnemann practised in Leipzig, then moved to Köthen in 1821 under the protection of Duke Ferdinand.", "At almost 80, Hahnemann married Mélanie d'Hervilly, a French painter who first came to him as a patient.", "In 1835 Hahnemann moved to Paris, where he spent the last years of his life in a busy practice.", "Mélanie Hahnemann went on to practise homoeopathy in Paris herself after her husband's death.", "Hahnemann died in Paris in 1843 and rests in the famous Père Lachaise Cemetery.", "Hahnemann's book \"Chronic Diseases\" was first published in 1828.", "Hahnemann's \"Materia Medica Pura\" describes the effects of remedies tested on healthy people.", "Testing a remedy on healthy volunteers and recording every symptom is called a \"proving\".", "Hahnemann and his students carried out provings on themselves, family members and friends.", "A memorial to Hahnemann stands at Scott Circle in Washington, D.C., dedicated in 1900.", "Dr. Constantine Hering is called the father of American homoeopathy.", "In 1828 Hering proved Lachesis, made from the venom of the bushmaster snake, while working in South America.", "\"Hering's Law\" describes the direction in which homoeopaths expect healing to progress.", "The American Institute of Homeopathy, founded in 1844, is the oldest national medical association in the USA.", "The Homoeopathic Medical College of Pennsylvania, founded in 1848, later became Hahnemann Medical College.", "Dr. James Tyler Kent wrote one of the most widely used homoeopathic repertories.", "A \"repertory\" is a giant index of symptoms that helps a homoeopath find matching remedies.", "A \"materia medica\" is a reference book describing the symptom picture of each remedy.", "Dr. Frederic Quin introduced homoeopathy to Britain in the 1830s.", "The London Homoeopathic Hospital was founded in 1849. Today it is the Royal London Hospital for Integrated Medicine.", "Dr. Johann Martin Honigberger, a European physician, is credited with bringing homoeopathy to India in the 1830s.", "Honigberger served at the court of Maharaja Ranjit Singh in Lahore.", "The Calcutta Homoeopathic Medical College, founded in 1881, was among the first homoeopathic colleges in India.", "Dr. Mahendra Lal Sircar, a famous early Indian homoeopath, founded the Indian Association for the Cultivation of Science in 1876.", "Bengal was the cradle of homoeopathy in India before it spread across the country.", "Homoeopathy is one of the systems under India's Ministry of AYUSH.", "AYUSH stands for Ayurveda, Yoga and Naturopathy, Unani, Siddha, Sowa-Rigpa and Homoeopathy.", "The Central Council for Research in Homoeopathy (CCRH) was set up in India in 1978.", "The National Commission for Homoeopathy regulates homoeopathic education in India.", "The BHMS degree takes five and a half years, including a one-year compulsory internship.", "India has one of the largest numbers of registered homoeopathic doctors in the world.", "The Homoeopathic Pharmacopoeia of India sets official quality standards for remedies.", "Homoeopathic medicines are made from plants, minerals and animal sources.", "Remedies are prepared by repeated dilution and vigorous shaking, a process called \"succussion\".", "Potencies like 6C, 30C and 200C use the centesimal scale: 1 part to 99 parts at each step.", "\"X\" or \"D\" potencies use the decimal scale: 1 part to 9 parts at each step.", "LM potencies, also called Q potencies, use a 1 to 50,000 scale, described in the sixth edition of the Organon.", "The starting extract of a plant remedy is called the \"mother tincture\", written as Q or Ø.", "Hard substances that don't dissolve are first ground for hours with milk sugar. This is called \"trituration\".", "The small white sweet pills are made of sugar and are medicated with liquid potency.", "Arnica montana comes from a yellow mountain daisy that grows in Europe.", "Belladonna means \"beautiful lady\". Women in Renaissance Italy used the plant to widen their pupils.", "Nux vomica is prepared from the seeds of the strychnine tree.", "Pulsatilla is made from the pasque flower, also called the windflower.", "Natrum muriaticum is ordinary common salt, prepared homoeopathically.", "Sepia is made from the ink of the cuttlefish.", "Apis mellifica is made from the honeybee.", "Calcarea carbonica comes from the middle layer of the oyster shell.", "Lycopodium is made from club moss spores, once used as flash powder by photographers and in fireworks.", "Silicea is prepared from silica, the mineral found in flint and quartz.", "Graphites is made from the same black lead used in pencils.", "Aurum metallicum is prepared from pure gold.", "Argentum nitricum is silver nitrate.", "Ferrum metallicum is prepared from iron.", "Cuprum metallicum is prepared from copper.", "Thuja occidentalis comes from the arbor vitae, the \"tree of life\".", "Calendula is made from the marigold flower.", "Hypericum comes from St John's wort, a yellow-flowered plant.", "Rhus toxicodendron is made from poison ivy.", "Allium cepa is made from the red onion, the one that makes your eyes water.", "Chamomilla comes from the chamomile plant, famous for chamomile tea.", "Bryonia is made from the root of white bryony, a climbing plant.", "Ignatia is prepared from the seeds of the St Ignatius bean.", "Cantharis is made from the Spanish fly, a bright green beetle.", "Kali bichromicum is potassium dichromate, a bright orange chemical.", "Gelsemium is made from yellow jasmine.", "Ruta graveolens comes from rue, an old garden herb.", "Drosera is made from the sundew, a plant that catches and digests insects.", "Euphrasia comes from eyebright, a tiny meadow flower.", "Symphytum is made from comfrey, known in folklore as \"knitbone\".", "Carbo vegetabilis is made from vegetable charcoal.", "Coffea cruda is prepared from unroasted coffee beans.", "The remedy \"China\" is made from cinchona bark, the same bark in Hahnemann's first experiment.", "Hepar sulph is a preparation Hahnemann made himself by heating oyster shell with sulphur.", "Causticum is prepared by a method Hahnemann invented himself.", "Ledum palustre is made from marsh tea, a plant of wet northern bogs.", "Phosphorus remedy is prepared from the element phosphorus, which glows in the dark.", "Thousands of substances have been prepared as homoeopathic remedies.", "The same remedy can be given in very different potencies depending on the patient and the case.", "In homoeopathy, two people with the same diagnosis may receive different remedies.", "A homoeopath looks at the whole person: body, mind, habits and emotions.", "Your first homoeopathic consultation usually takes longer than a follow-up. There's a lot to learn about you.", "Homoeopaths often ask about your sleep, dreams, appetite, thirst and food cravings.", "Do you feel the cold easily or always feel hot? Your homoeopath wants to know.", "\"Modalities\" means what makes your symptoms better or worse: weather, time of day, rest or movement.", "Small details, like which side you sleep on, can matter in homoeopathic case-taking.", "Homoeopaths pay close attention to symptoms that are strange, rare or peculiar to you.", "Keeping a symptom diary between visits helps your doctor see how you are progressing.", "Regular follow-ups let your homoeopath fine-tune your remedy and dose.", "Tip: take your pills on a clean tongue. Avoid food or drink 15 minutes before and after.", "Tip: tip the pills into the bottle cap instead of touching them with your hands.", "Tip: store remedies away from sunlight, heat and strong smells like camphor or perfume.", "Tip: keep remedies out of reach of children, even though they taste sweet.", "Tip: always tell your doctor about every medicine you take, including other systems of medicine.", "Tip: never stop a medicine prescribed by another doctor without asking them first.", "Tip: in an emergency, go to the nearest hospital first.", "Tip: bring old reports and prescriptions to your first consultation.", "Homoeopathic pills are easy to take, which makes them popular with children.", "Many families in India keep a small home kit of homoeopathic remedies.", "Homoeopathy is practised in many countries, including India, Germany, France, the UK, Brazil and Mexico.", "Germany, where homoeopathy was born, still has many homoeopathic doctors and pharmacies.", "In Brazil, homoeopathy is recognised as a medical specialty.", "Homoeopathic remedies are labelled with Latin names, so the same name works across the world.", "The Latin name tells you exactly which plant, mineral or animal source a remedy comes from.", "Homoeopathic remedy bottles are traditionally made of amber or white glass.", "Homoeopathic pharmacies prepare liquid potencies in alcohol, which keeps them stable.", "The \"C\" in 30C stands for centum, Latin for one hundred.", "Hahnemann gave remedies in single doses and watched carefully before repeating them.", "Hahnemann called his patients' detailed symptom records \"the totality of symptoms\".", "A good case history in homoeopathy often begins with: \"Tell me everything, in your own words.\"", "Health tip: drink enough water through the day. Thirst is a symptom too.", "Health tip: most adults need 7 to 9 hours of sleep a night.", "Health tip: a brisk 30-minute walk, five days a week, does wonders for the body and mind.", "Health tip: eat seasonal fruits and vegetables. They are fresher and kinder to your wallet.", "Health tip: take short breaks from screens. Look 20 feet away for 20 seconds every 20 minutes.", "Health tip: wash your hands well before eating. Simple, and it prevents many infections.", "Health tip: keep a fixed sleep and wake time, even on Sundays.", "Health tip: deep, slow breathing for two minutes can help calm a busy mind.", "Health tip: sit less, move more. Stand up and stretch every hour.", "Health tip: limit fried and very salty foods. Your heart will thank you.", "Health tip: don't skip breakfast before a long day.", "Health tip: sunlight in the morning helps set your body clock.", "Health tip: stress shows up in the body too. Make time for things that relax you.", "Health tip: laughter and time with loved ones are good medicine.", "Health tip: wear a helmet on your two-wheeler, every single ride.", "Health tip: get your blood pressure and sugar checked regularly after 30.", "At Ozen, every first visit starts with a detailed, unhurried case-taking.", "Ozen offers video consultations on WhatsApp, so patients outside Surat can consult too.", "Follow-up patients can order medicine by phone call, WhatsApp call or WhatsApp text.", "Ozen is in Citylight, Surat, near the Science Centre.", "Book your appointment at Ozen online. Pick your date and time and send it on WhatsApp.", "Dr. Bhargav has a special interest in chronic and long-standing cases.", "Homoeopathy runs in Dr. Bhargav's family. His father is a well-known homoeopath in Surat.", "Questions about your treatment? Text Ozen on WhatsApp at 98244 35554.", "Clinic timings: Monday to Saturday 9:30 am to 12:30 pm and 4 to 8 pm. Sunday 10:30 am to 12:30 pm.", "Had a good experience at Ozen? Leave us a review on Google. It helps other patients find us.", "Take a deep breath in, and slowly out. You're in good hands."];
+{
+  const tk=$('ticker'),tr=$('tkTrack'),view=tr.parentElement;let bag=[],x=0,last=0,paused=false;
+  const next=()=>{if(!bag.length){bag=FACTS.map((_,i)=>i);for(let i=bag.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[bag[i],bag[j]]=[bag[j],bag[i]]}}return FACTS[bag.pop()]};
+  const add=()=>{const s=document.createElement('span');s.textContent=next();tr.appendChild(s)};
+  const fill=()=>{while(tr.scrollWidth+x<view.clientWidth*2)add()};
+  x=view.clientWidth;fill();
+  const speed=matchMedia('(prefers-reduced-motion: reduce)').matches?25:60; // px per second
+  const step=t=>{if(last&&!paused){x-=Math.min(t-last,100)*speed/1000;
+      const f=tr.firstElementChild;if(f&&x+f.offsetWidth<0){x+=f.offsetWidth;f.remove()}
+      fill();tr.style.transform=`translateX(${x}px)`}
+    last=t;requestAnimationFrame(step)};
+  requestAnimationFrame(step);
+  tk.addEventListener('click',()=>{paused=!paused;tk.classList.toggle('paused',paused)});
+}
 // "Website by": Gmail in the browser on computers, mail app on phones
-const CREDIT='awasthysagar0@gmail.com';
+const CREDIT='CREDIT_EMAIL';
 if(!/Android|iPhone|iPad|iPod/i.test(navigator.userAgent))$('credit').href='https://mail.google.com/mail/?view=cm&fs=1&to='+CREDIT+'&su=Website%20enquiry';
 
 const flows={
@@ -498,18 +499,26 @@ addEventListener('keydown',e=>{if(e.key==='Escape')shut()});
 const form=$('form'),dI=$('fDate'),tS=$('fTime');
 const pad=n=>String(n).padStart(2,'0');
 const today=new Date();dI.min=`${today.getFullYear()}-${pad(today.getMonth()+1)}-${pad(today.getDate())}`;
-const slots=[];
-for(let h=10;h<=13;h++)for(const m of[0,30])if(h*60+m<=13*60)slots.push([h,m]);
-for(let h=17;h<=20;h++)for(const m of[0,30])slots.push([h,m]);
+const range=(a,b)=>{const o=[];for(let t=a;t<b;t+=30)o.push([Math.floor(t/60),t%60]);return o};
 const fmt=([h,m])=>`${h>12?h-12:h}:${pad(m)} ${h>=12?'pm':'am'}`;
-tS.innerHTML='<option value="">Select a time</option>'+slots.map(s=>`<option>${fmt(s)}</option>`).join('');
+// Mon–Sat 9:30–12:30 & 4:00–8:00, Sunday 10:30–12:30 (last slot 30 min before closing)
+const slotsFor=d=>d.getDay()===0?range(630,750):[...range(570,750),...range(960,1200)];
+function fillSlots(){
+  const keep=tS.value;
+  if(!dI.value){tS.innerHTML='<option value="">Pick a date first</option>';return}
+  const d=new Date(dI.value+'T00:00'),now=new Date(),isToday=d.toDateString()===now.toDateString();
+  const list=slotsFor(d).filter(([h,m])=>!isToday||h*60+m>now.getHours()*60+now.getMinutes()+30);
+  tS.innerHTML=list.length?'<option value="">Select a time</option>'+list.map(s=>`<option>${fmt(s)}</option>`).join(''):'<option value="">No slots left today — pick another date</option>';
+  if([...tS.options].some(o=>o.value===keep))tS.value=keep;
+}
+dI.addEventListener('change',fillSlots);fillSlots();
 $('openForm').addEventListener('click',()=>{form.classList.add('open');$('openForm').style.display='none';dI.focus()});
 form.addEventListener('submit',e=>{
   e.preventDefault();
   const v={d:dI.value,t:tS.value,p:$('fProb').value.trim(),n:$('fName').value.trim(),ph:$('fPhone').value.replace(/\D/g,'')};
   const err=$('err');
   if(!v.d||!v.t||!v.p||!v.n){err.textContent='Please fill in every field.';return}
-  if(new Date(v.d+'T00:00').getDay()===0){err.textContent='The clinic is closed on Sundays — please pick another date.';return}
+  if(v.d<dI.min){err.textContent='Please pick today or a later date.';return}
   if(v.ph.length<10){err.textContent='Please enter a valid 10-digit mobile number.';return}
   err.textContent='';
   const dt=new Date(v.d+'T00:00').toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'});

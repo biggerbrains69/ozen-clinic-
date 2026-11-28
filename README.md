@@ -1,7 +1,8 @@
 # Ozen Homoeopathic Clinic — website
 
 Website of **Dr. Bhargav Bhanabhagwanwala (B.H.M.S.)**, Consulting Homoeopath
-G-2, Corner Point, Opp. Sejal Apt., Beside Petrol Pump, Near Science Centre, Citylight, Surat 395007
+G-2, Corner Point, Opp. Sejal Apt., Beside Petrol Pump, Near Science Center, Citylight, Surat 395007
+Timings: Mon–Sat 9:30 am–12:30 pm & 4:00–8:00 pm · Sunday 10:30 am–12:30 pm
 Mobile / WhatsApp: +91 98244 35554
 
 A single-page website that also installs as an app on phones (Add to Home Screen).
@@ -19,12 +20,14 @@ A single-page website that also installs as an app on phones (Add to Home Screen
 | What | Where |
 |---|---|
 | WhatsApp / phone number | `index.html` — search for `919824435554` |
-| Clinic hours | `index.html` — search for `Clinic hours` (also the time slots in the script: `slots`) |
+| Clinic timings | `index.html` — search for `Clinic timings` (booking time slots: `slotsFor` in the script) |
 | Doctor bio | `index.html` — section `id="doctor"` |
+| Ticker facts | `index.html` — the `FACTS` list in the script |
+| Website-by email | `index.html` — search for `CREDIT_EMAIL` (2 places) |
 | Conditions list | `index.html` — the `conds` list in the script |
 | Doctor photo | replace `dr-bhargav.jpg` (keep the same name) |
 
-After any change, open `sw.js` and change `ozen-v2` to `ozen-v3` (and so on) so phones load the new version.
+After any change, open `sw.js` and change `ozen-v6` to `ozen-v7` (and so on) so phones load the new version.
 
 ## Own domain (optional)
 
