@@ -1,5 +1,5 @@
 // Ozen website — offline cache. Bump VERSION whenever you change a file.
-const VERSION = 'ozen-v3';
+const VERSION = 'ozen-v4';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'logo.png', 'dr-bhargav.jpg',
   'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'favicon.png'];
 
