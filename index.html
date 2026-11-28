@@ -157,6 +157,13 @@ input:focus,select:focus,textarea:focus{border-color:var(--terra);outline:none;b
 .steps{display:flex;gap:8px;margin:0 0 18px}
 .steps span{flex:1;height:5px;border-radius:9px;background:var(--line)}
 .steps span.on{background:var(--terra)}
+.opts{display:grid;gap:12px}
+.opt{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;min-height:56px;padding:14px 18px;border-radius:16px;border:2px solid var(--terra);background:transparent;color:var(--ink);text-align:left;text-decoration:none;cursor:pointer;font:inherit;transition:background .2s,transform .2s}
+.opt b{font:700 17px Archivo,sans-serif;color:var(--terra)}
+.opt small{font-size:14px;color:var(--soft)}
+.opt:hover{transform:translateY(-2px);background:var(--sand)}
+.opt.main{background:var(--terra)}.opt.main b,.opt.main small{color:#fff}.opt.main:hover{background:var(--deep)}
+.back{background:none;border:0;color:var(--soft);font:500 15px "DM Sans";cursor:pointer;padding:8px 0;min-height:44px}
 .x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:var(--sand);color:var(--ink);font-size:22px;cursor:pointer}
 
 .visit{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,5vw,60px);align-items:center}
@@ -325,8 +332,8 @@ footer .fine{max-width:1180px;margin:30px auto 0;padding-top:18px;border-top:1px
     <div class="steps" id="mSteps"></div>
     <h3 id="mTitle" style="color:var(--terra);font-size:24px;margin-bottom:10px"></h3>
     <p id="mText" style="color:var(--soft)"></p>
-    <a class="btn" id="mGo" target="_blank" rel="noopener" style="width:100%"></a>
-    <p class="note" id="mNote">Opens WhatsApp chat with +91 98244 35554.</p>
+    <div id="mOpts" class="opts"></div>
+    <p class="note" id="mNote">Clinic number: +91 98244 35554</p>
   </div>
 </div>
 
@@ -368,20 +375,35 @@ function reveal(){
 
 // modal flows
 const modal=$('modal');$('chatLink').href=wa('Hello Dr. Bhargav, I have a query:');
+const TEL='tel:+919824435554';
 const flows={
   order:[
-    {t:'Order medicine online',p:'Homoeopathic medicines are prescribed after a short consultation, so the doctor can choose the right remedy for you. Your first step is a quick video call.',b:'Continue to video consultation',next:1},
-    {t:'Video consultation',p:'Tap below to message the clinic on WhatsApp. The doctor will call you on WhatsApp video, and your medicines will be couriered after the consult.',b:'Open WhatsApp for video call',href:wa('Hello Dr. Bhargav, I would like to order medicine. Please schedule a WhatsApp video consultation.')}
+    {t:'Order medicine online',p:'Is this your first consultation with Dr. Bhargav, or a follow-up of ongoing treatment?',o:[
+      {b:'New case',s:'First consultation — starts with a video call',next:1,main:1},
+      {b:'Follow-up case',s:'Already under treatment — repeat or change medicine',next:2}]},
+    {t:'New case: video consultation',p:'For a new case the doctor needs to see and speak with you before choosing a remedy. Send a request on WhatsApp — he will call you on WhatsApp video, and your medicines will be couriered after the consult.',back:0,o:[
+      {b:'Request WhatsApp video call',s:'Opens WhatsApp with your request ready to send',href:wa('Hello Dr. Bhargav, I am a NEW patient and would like to order medicine. Please schedule a WhatsApp video consultation.'),main:1}]},
+    {t:'Follow-up case',p:'Choose how you would like to talk to the doctor about your follow-up and medicine refill.',back:0,o:[
+      {b:'Normal phone call',s:'Call +91 98244 35554',href:TEL,main:1},
+      {b:'WhatsApp call',s:'Opens the chat — tap the call icon at the top',href:wa('Hello Dr. Bhargav, I am a FOLLOW-UP patient for medicine. Please give me a WhatsApp call.')},
+      {b:'WhatsApp text',s:'Send your update and medicine request in a message',href:wa('Hello Dr. Bhargav, FOLLOW-UP case — medicine order.\nName: \nHow I am feeling since last visit: \n')}]}
   ],
-  video:[{t:'Video call consultation',p:'Send a message on WhatsApp with your preferred time. The doctor will call you on WhatsApp video for your consultation.',b:'Open WhatsApp for video call',href:wa('Hello Dr. Bhargav, I would like to book a WhatsApp video consultation.')}],
+  video:[{t:'Video call consultation',p:'Send a message on WhatsApp with your preferred time. The doctor will call you on WhatsApp video for your consultation.',o:[
+    {b:'Open WhatsApp for video call',s:'Your request is ready to send',href:wa('Hello Dr. Bhargav, I would like to book a WhatsApp video consultation.'),main:1}]}],
 };
 let flow,step;
 function show(){
-  const s=flows[flow][step],go=$('mGo');
-  $('mSteps').innerHTML=flows[flow].length>1?flows[flow].map((_,i)=>`<span class="${i<=step?'on':''}"></span>`).join(''):'';
-  $('mTitle').textContent=s.t;$('mText').textContent=s.p;go.textContent=s.b;
-  $('mNote').style.display=s.href?'block':'none';
-  if(s.href){go.href=s.href;go.onclick=null}else{go.removeAttribute('href');go.onclick=e=>{e.preventDefault();step=s.next;show()}}
+  const f=flows[flow],s=f[step],box=$('mOpts');
+  $('mSteps').innerHTML=f.length>1?`<span class="on"></span><span class="${step?'on':''}"></span>`:'';
+  $('mTitle').textContent=s.t;$('mText').textContent=s.p;
+  box.innerHTML=s.o.map((o,i)=>o.href
+    ?`<a class="opt${o.main?' main':''}" data-i="${i}" target="${o.href.startsWith('tel:')?'_self':'_blank'}" rel="noopener"><b></b><small></small></a>`
+    :`<button class="opt${o.main?' main':''}" data-i="${i}"><b></b><small></small></button>`).join('')
+    +(s.back!==undefined?'<button class="back" id="mBack">← Back</button>':'');
+  box.querySelectorAll('.opt').forEach(el=>{const o=s.o[el.dataset.i];el.querySelector('b').textContent=o.b;el.querySelector('small').textContent=o.s;
+    if(o.href)el.href=o.href;else el.addEventListener('click',()=>{step=o.next;show()})});
+  if(s.back!==undefined)$('mBack').addEventListener('click',()=>{step=s.back;show()});
+  $('mNote').style.display=s.o.some(o=>o.href)?'block':'none';
 }
 document.querySelectorAll('.act').forEach(b=>b.addEventListener('click',()=>{
   const a=b.dataset.act;
